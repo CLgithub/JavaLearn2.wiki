@@ -183,7 +183,103 @@ dom操作xml节点方法
 		#请求方式
 			常见的请求方式： GET 、 POST、 HEAD、 TRACE、 PUT、 CONNECT 、DELETE	
 			常用的请求方式： GET  和 POST
-		(请求方式在讲springMVC的restful时有提到)
-* 响应头
+			(请求方式在讲springMVC的restful时有提到)
+		GET   vs  POST 区别
+			1）GET方式提交 
+				a）地址栏（URI）会跟上参数数据。以?开头，多个参数之间以&分割。
+				b）GET提交参数数据有限制，不超过1KB。
+				c）GET方式不适合提交敏感密码。
+				d）注意： 浏览器直接访问的请求，默认提交方式是GET方式
+			2）POST方式提交
+				a）参数不会跟着URI后面。参数而是跟在请求的实体内容中。没有？开头，多个参数之间以&分割。
+				b）POST提交的参数数据没有限制。
+				c）POST方式提交敏感数据。
+* 请求头
+		
+		Accept: text/html,image/*      -- 浏览器接受的数据类型
+		Accept-Charset: ISO-8859-1     -- 浏览器接受的编码格式
+		Accept-Encoding: gzip,compress  --浏览器接受的数据压缩格式
+		Accept-Language: en-us,zh-       --浏览器接受的语言
+		Host: www.it315.org:80          --（必须的）当前请求访问的目标地址（主机:端口）
+		If-Modified-Since: Tue, 11 Jul 2000 18:23:51 GMT  --浏览器最后的缓存时间
+		Referer: http://www.it315.org/index.jsp      -- 当前请求来自于哪里
+		User-Agent: Mozilla/4.0 (compatible; MSIE 5.5; Windows NT 5.0)  --浏览器类型
+		Cookie:name=eric                     -- 浏览器保存的cookie信息
+		Connection: close/Keep-Alive            -- 浏览器跟服务器连接状态。close: 连接关闭  keep-alive：保存连接。
+		Date: Tue, 11 Jul 2000 18:23:51 GMT      -- 请求发出的时间
 * 实体内容
-* HttpServlet	Request对象
+		
+		只有POST提交的参数会放到实体内容中
+* HttpServletRequest对象
+	
+		HttpServletRequest对象作用是用于获取请求数据。
+		   核心的API：
+			请求行： 
+				request.getMethod();   请求方式
+				request.getRequetURI()   / request.getRequetURL()   请求资源
+				request.getProtocol()   请求http协议版本
+			请求头：
+				request.getHeader("名称")   根据请求头获取请求值
+				request.getHeaderNames()    获取所有的请求头名称 其实不全
+			实体内容:
+				request.getInputStream()   获取实体内容数据
+		（后期这个reqeust对象还会被当作域对象使用）
+		
+* Http响应
+
+		Http响应
+		General
+			Request URL:http://127.0.0.1:8090/JavaLearn2/Servlet3
+			Request Method:GET
+			Status Code:200 
+			Remote Address:127.0.0.1:8087
+		响应：
+			HTTP/1.1 200 OK 			--响应行
+			Accept-Ranges:bytes			--响应头（key－value）
+			Content-Length:300
+			Content-Type:text/html
+			Date:Sun, 15 May 2016 07:30:06 GMT
+			Etag:W/"300-1463297405000"
+			Last-Modified:Sun, 15 May 2016 07:30:05 GMT
+			Server:Apache-Coyote/1.1
+		
+		aaabbb						--实体内容	
+		
+* 响应行
+	
+		http协议版本
+		状态码: 服务器处理请求的结果（状态）
+		常见的状态：
+			200 ：  表示请求处理完成并完美返回
+			302：   表示请求需要进一步细化。
+			404：   表示客户访问的资源找不到。
+			500：   表示服务器的资源发送错误。（服务器内部错误）	
+			
+* 常见的响应头
+	
+		Location: http://www.it315.org/index.jsp   -表示重定向的地址，该头和302的状态码一起使用。
+		Server:apache tomcat                 ---表示服务器的类型
+		Content-Encoding: gzip                 -- 表示服务器发送给浏览器的数据压缩类型
+		Content-Length: 80                    --表示服务器发送给浏览器的数据长度
+		Content-Language: zh-cn               --表示服务器支持的语言
+		Content-Type: text/html; charset=GB2312   --表示服务器发送给浏览器的数据类型及内容编码
+		Last-Modified: Tue, 11 Jul 2000 18:23:51 GMT  --表示服务器资源的最后修改时间
+		Refresh: 1;url=http://www.it315.org     --表示定时刷新
+		Content-Disposition: attachment; filename=aaa.zip --表示告诉浏览器以下载方式打开资源（下载文件时用到）
+		Transfer-Encoding: chunked
+		Set-Cookie:SS=Q0=5Lb_nQ; path=/search   --表示服务器发送给浏览器的cookie信息（会话管理用到）
+		Expires: -1                           --表示通知浏览器不进行缓存
+		Cache-Control: no-cache
+		Pragma: no-cache
+		Connection: close/Keep-Alive           --表示服务器和浏览器的连接状态。close：关闭连接 keep-alive:保存连接	
+		
+* HttpServletResponse对象
+
+		HttpServletResponse对象修改响应信息：
+		响应行： response.setStatus()  设置状态码
+		响应头： response.setHeader("name","value")  设置响应头
+		实体内容：
+				response.getWriter().writer();   发送字符实体内容
+				response.getOutputStream().writer()  发送字节实体内容	
+		
+	
