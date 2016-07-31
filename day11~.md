@@ -159,4 +159,5 @@
 				5）执行service方法			_jspService()
 				6）销毁时执行destroy方法		_jspDestroy()
 
+    [jsp9大内置对象，3大指令，web4大域对象，el表达式，jsp标签，自定义标签总结](https://github.com/CLgithub/JavaLearn2/blob/master/WebContent/page/day12/4yu9neizObject.jsp)
 		
