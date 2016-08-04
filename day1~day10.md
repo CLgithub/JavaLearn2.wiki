@@ -479,7 +479,7 @@ dom操作xml节点方法
 
 	四大域对象：
 		
-		PageCohntext 			page			同一个页面
+		PageContext 			page			同一个页面
 		HttpSerlvetRequest 		request 		同一个请求
 		HttpSession 			session 		同一个会话
 		ServletContext 			servletcontext 	同一个web应用
