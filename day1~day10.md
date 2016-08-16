@@ -413,7 +413,7 @@ dom操作xml节点方法
 			</init-param>
 			
 	 		注意： servlet的参数只能由当前的这个sevlet获取！！！！
-	 		配置sping配置文件地址也在这配置
+	 		配置spring配置文件地址也在这配置
 	 		<context-param>
 				<param-name>contextConfigLocation</param-name>
 				<param-value>classpath:day74_smm/applicationContext.xml</param-value>
