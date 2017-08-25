@@ -1,14 +1,14 @@
-##知识点目录梳理与复习
-####day1	部分基础复习
-####day3	js基础
-####day4	js基础语法
-####day5	js应用与练习
+## 知识点目录梳理与复习
+#### day1	部分基础复习
+#### day3	js基础
+#### day4	js基础语法
+#### day5	js应用与练习
 	javascript组成：
 		EMCAScript(基本语法)
 		BOM(Browser Object Model)	浏览器对象模型
 		DOM(Document Object Model)文档对象模型
-####day6	xml基础语法
-####day7	xml解析相关
+#### day6	xml基础语法
+#### day7	xml解析相关
 	两种解析方式：DOM解析，SAX解析
 	使用dom解析（一次性全部读取到document）
 		读取：Document document=new SAXReader().read(xml文件输入流);
