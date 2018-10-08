@@ -82,7 +82,7 @@ dom操作xml节点方法
 	* xpath同样也可以查找html的document
 	* 学习struts2时自己模拟实现struts2功能时有用到xml解析
 	
-####day8	xml约束
+#### day8	xml约束
 	XML约束技术
 		1.DTD约束：语法相对简单，功能也相对简单。学习成本也低。
 		2.Schema约束：语法相对复杂，功能也相对强大。学习成本相对高！！！（名称空间）
@@ -90,7 +90,7 @@ dom操作xml节点方法
 * spring配置文件中酒使用的是Schema约束
 * mybatis映射文件使用的是DTD约束
 
-####day8	web入门
+#### day8	web入门
 	软件结构
 		C/S		B/S
 	服务器
@@ -144,7 +144,7 @@ dom操作xml节点方法
 		1.WEB-INF目录里的资源不能通过浏览器直接访问
 		2.如果希望访问到WEB-INF里面的资源，就必须把资源配置到一个叫web.xml的文件中。
 		
-####day9	http	
+#### day9	http	
 	什么是http协议
 	http协议：对浏览器和服务器端之间数据传输的规范
 	一个请求一定有且仅有一个响应
